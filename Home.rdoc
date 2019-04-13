@@ -9,9 +9,16 @@ Download SRR list file SRR_Acc_List.txt from NCBI website or this list can be ge
  SRR5802939
  SRR5802950
  ...
+=== Download sratoolkit software
 
+You can download this software for different versions from https://www.ncbi.nlm.nih.gov/sra/docs/toolkitsoft/
+For Ubantu:
 
-=== (1) Download sra file
+ wget https://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/current/sratoolkit.current-ubuntu64.tar.gz
+ tar -xzvf sratoolkit.current-ubuntu64.tar.gz
+ echo "export PATH=\"$(pwd)/sratoolkit.2.9.6-ubuntu64/bin:\$PATH\"" >> ~/.bashrc
+
+=== Download sra file
 
  for i in `cat SRR_Acc_List.txt`
  do
@@ -19,14 +26,14 @@ Download SRR list file SRR_Acc_List.txt from NCBI website or this list can be ge
  done
 
 
-=== (2) Convert sra to fastq 
+=== Convert sra to fastq 
 
  for i in `cat SRR_Acc_List.txt`
  do
  fastq-dump --split-3 --gzip "$i".sra
  done
 
-prefetch and fastq-dump are included in sratoolkit software, you can download this software from https://www.ncbi.nlm.nih.gov/sra/docs/toolkitsoft/
+
 
 
 = 2. Quality control
