@@ -63,8 +63,8 @@ Software:Trimmomatic, download from http://www.usadellab.org/cms/?page=trimmomat
  wget ftp://ftp.ensembl.org/pub/release-96/fasta/bos_taurus/dna//Bos_taurus.ARS-UCD1.2.dna.toplevel.fa.gz
  gunzip Bos_taurus.ARS-UCD1.2.dna.toplevel.fa.gz
  awk '{print $1}' Bos_taurus.ARS-UCD1.2.dna.toplevel.fa>Bosgenome.fa
- wget ftp://ftp.ensembl.org/pub/release-96/gtf/bos_taurus/Bos_taurus.ARS-UCD1.2.96.chr.gtf.gz
- gunzip Bos_taurus.ARS-UCD1.2.96.chr.gtf.gz
+ wget ftp://ftp.ensembl.org/pub/release-96/gtf/bos_taurus/Bos_taurus.ARS-UCD1.2.96.gtf.gz
+ gunzip Bos_taurus.ARS-UCD1.2.96.gtf.gz
  cd ..
 
 === Install STAR software
