@@ -12,6 +12,7 @@ Download SRR list file SRR_Acc_List.txt from NCBI website or this list can be ge
 === Download sratoolkit software
 
 You can download this software for different versions from https://www.ncbi.nlm.nih.gov/sra/docs/toolkitsoft/
+
 For Ubantu:
 
  wget https://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/current/sratoolkit.current-ubuntu64.tar.gz
