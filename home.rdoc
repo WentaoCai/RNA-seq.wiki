@@ -46,7 +46,7 @@ Software:Trimmomatic, download from http://www.usadellab.org/cms/?page=trimmomat
 === Pair End:
  for i in `cat SRR_Acc_List.txt`
  do
- java -jar ./Trimmomatic-0.39/trimmomatic-0.38.jar PE -phred33 "$i"_1.fastq.gz "$i"_2.fastq.gz "$i"_1.clean.fq.gz "$i"_1_unpaired.fastq.gz "$i"_2.clean.fq.gz "$i"_2_unpaired.fastq.gz -threads 10 \
+ java -jar ./Trimmomatic-0.39/trimmomatic-0.39.jar PE -phred33 "$i"_1.fastq.gz "$i"_2.fastq.gz "$i"_1.clean.fq.gz "$i"_1_unpaired.fastq.gz "$i"_2.clean.fq.gz "$i"_2_unpaired.fastq.gz -threads 10 \
  ILLUMINACLIP:./Trimmomatic-0.39/adapters/TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
  done
 
@@ -80,10 +80,7 @@ Software:Trimmomatic, download from http://www.usadellab.org/cms/?page=trimmomat
  --genomeFastaFiles ./Bovine_genome/Bosgenome.fa \
  --sjdbGTFfile ./Bovine_genome/Bos_taurus.ARS-UCD1.2.96.chr.gtf \
  --runThreadN 10 \
- --sjdbOverhang 99
 
-Note: --sjdbOverhang should be length(reads)-1;
-      --runThreadN is CPU threads used here.
 
 
 = 4. Mapping to genome
@@ -94,7 +91,6 @@ Note: --sjdbOverhang should be length(reads)-1;
  STAR --runThreadN 10 \
  --genomeDir ./Bovine_genome \
  --sjdbGTFfile ./Bovine_genome/Bos_taurus.ARS-UCD1.2.96.chr.gtf \
- --sjdbOverhang 99 \
  --quantMode TranscriptomeSAM \
  --outSAMtype BAM SortedByCoordinate \
  --outSAMunmapped Within \
@@ -111,7 +107,6 @@ Note: --sjdbOverhang should be length(reads)-1;
  STAR --runThreadN 10 \
  --genomeDir ./Bovine_genome \
  --sjdbGTFfile ./Bovine_genome/Bos_taurus.ARS-UCD1.2.96.chr.gtf \
- --sjdbOverhang 99 \
  --quantMode TranscriptomeSAM \
  --outSAMtype BAM SortedByCoordinate \
  --outSAMunmapped Within \
